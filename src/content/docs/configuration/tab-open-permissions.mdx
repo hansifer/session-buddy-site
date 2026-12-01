@@ -12,7 +12,7 @@ import notificationImg from '@/assets/images/notification-some-tabs-could-not-be
 import allowAccessImg from '@/assets/images/extension-settings-allow-access-to-file-urls.png';
 import allowInIncognitoImg from '@/assets/images/extension-settings-allow-in-incognito.png';
 
-If you see an error notification in Session Buddy when trying to open links in a collection, it's probably because some of the links you're trying to open require special permission.
+If you see an error notification in Session Buddy when trying to open links in a collection, either some of the links require special permission, some of the links are of a type that cannot be opened, or the target window cannot accept additional tabs.
 
 <div className="flex justify-center my-14!">
   <FeatureImage
@@ -57,6 +57,22 @@ To grant the permission, right-click the Session Buddy extension icon in the too
 
 Alternatively, if you want to open links in an Incognito folder as _non-incognito_ tabs, you can change the folder to be a non-incognito folder. To do so, right-click the folder, click "Edit", clear the "Incognito" checkbox, and click OK.
 
-### Browser feature links
+## Browser feature links
 
 Links to browser features like bookmarks, history, settings, or extensions are never allowed to open in an incognito window, even when the **Allow in Incognito** permission is enabled.
+
+## JavaScript links
+
+A JavaScript link, also known as a _bookmarklet_, runs code on the current page instead of opening a page of its own. It has a URL that starts with _javascript:_.
+
+For security reasons, browsers don't allow extensions to open JavaScript links. There is no permission that enables this. Session Buddy can store and edit these links, and displays them with a warning icon, but trying to open them will display a failure notification.
+
+To use a bookmarklet, add it to your browser's bookmarks bar and click it there.
+
+## App windows
+
+Chrome limits app windows to a single tab. Session Buddy displays this type of window as an **App** window.
+
+If you try to open links into an App window (for example, by pasting them into it within Session Buddy's current session view), Session Buddy displays a failure notification. Open the links in a new window instead.
+
+When Session Buddy chooses a destination automatically, it skips App windows and opens a new tab in an eligible normal window. If no eligible window is available, Session Buddy creates one.
